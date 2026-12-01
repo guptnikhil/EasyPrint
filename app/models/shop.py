@@ -23,6 +23,8 @@ class Shop(Base, TimestampMixin):
     phone: Mapped[str | None] = mapped_column(String(32))
     email: Mapped[str | None] = mapped_column(String(255))
     address: Mapped[str | None] = mapped_column(String(512))
+    # Bcrypt-hashed password for dashboard login.
+    hashed_password: Mapped[str | None] = mapped_column(String(255))
     # Maps an inbound WhatsApp message (metadata.phone_number_id) to this shop.
     whatsapp_phone_number_id: Mapped[str | None] = mapped_column(
         String(64), index=True

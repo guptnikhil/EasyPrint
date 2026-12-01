@@ -51,6 +51,16 @@ class Settings(BaseSettings):
     # Simple server-to-server API key for document endpoints.
     api_key: str = ""
 
+    # --- Dashboard auth (JWT) ---
+    # Generate with: python -c "import secrets; print(secrets.token_hex(32))"
+    jwt_secret_key: str = "change-me-in-production"
+    jwt_algorithm: str = "HS256"
+    jwt_access_token_expire_minutes: int = 60 * 24  # 24 hours
+
+    # --- CORS ---
+    # Comma-separated list of allowed origins.
+    cors_origins: str = "http://localhost:5173,http://localhost:3000"
+
 
 @lru_cache
 def get_settings() -> Settings:
