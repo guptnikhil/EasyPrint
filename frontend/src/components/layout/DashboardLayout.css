@@ -1,0 +1,47 @@
+/* ============================================================
+   Dashboard Layout Shell
+   ============================================================ */
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-app);
+}
+
+.dashboard-layout__body {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 0;
+}
+
+.dashboard-layout__body--collapsed {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.dashboard-layout__main {
+  flex: 1;
+  margin-top: var(--topbar-height);
+  padding: var(--space-6);
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1024px) {
+  .dashboard-layout__body,
+  .dashboard-layout__body--collapsed {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-layout__main {
+    padding: var(--space-4);
+  }
+}

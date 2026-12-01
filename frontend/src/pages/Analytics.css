@@ -1,0 +1,11 @@
+.analytics-page { display: flex; flex-direction: column; gap: var(--space-5); }
+.an-toolbar { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+.an-period-tabs { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.an-kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-4); }
+.an-stat-card { padding: var(--space-4); }
+.an-stat-top  { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); }
+.an-stat-label{ font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+.an-stat-icon { width: 30px; height: 30px; border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center; }
+.an-stat-value{ font-size: var(--font-size-2xl); font-weight: var(--font-weight-bold); color: var(--text-primary); }
+.an-chart-card {}
+.an-pie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }

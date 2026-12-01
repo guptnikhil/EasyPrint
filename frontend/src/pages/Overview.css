@@ -1,0 +1,70 @@
+/* Overview page */
+.overview-page { display: flex; flex-direction: column; gap: var(--space-6); }
+
+/* KPI grid */
+.ov-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-4);
+}
+.ov-kpi-card { padding: var(--space-5); }
+.ov-kpi-top  { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+.ov-kpi-label{ font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+.ov-kpi-icon { width: 32px; height: 32px; border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center; }
+.ov-kpi-value{ font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--text-primary); letter-spacing: -0.5px; }
+.ov-kpi-sub  { display: flex; align-items: center; gap: 4px; margin-top: var(--space-2); }
+
+/* Main grid */
+.ov-main-grid { display: grid; grid-template-columns: 1fr 240px; gap: var(--space-4); }
+@media (max-width: 900px) { .ov-main-grid { grid-template-columns: 1fr; } }
+
+/* Chart */
+.ov-chart-card {}
+.ov-period-tabs { display: flex; gap: 4px; }
+.ov-period-btn {
+  padding: 4px 10px; font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);
+  border-radius: var(--border-radius-sm); cursor: pointer; color: var(--text-muted);
+  background: var(--bg-muted); border: 1px solid var(--border-color); transition: all var(--transition-fast);
+}
+.ov-period-btn--active { background: var(--color-primary-600); color: white; border-color: var(--color-primary-600); }
+
+/* Summary */
+.ov-summary-list { display: flex; flex-direction: column; gap: 2px; }
+.ov-summary-row  { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-color); }
+.ov-summary-row:last-child { border-bottom: none; }
+.ov-summary-label{ font-size: var(--font-size-sm); color: var(--text-secondary); }
+.ov-summary-value{ font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+
+/* Orders table extras */
+.ov-orders-card {}
+.ov-order-num { font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); color: var(--color-primary-600); }
+.ov-phone     { font-size: var(--font-size-sm); color: var(--text-secondary); }
+.ov-doc       { font-size: var(--font-size-xs); color: var(--text-muted); max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.ov-amount    { font-weight: var(--font-weight-semibold); }
+.ov-time      { font-size: var(--font-size-xs); color: var(--text-muted); white-space: nowrap; }
+.ov-actions   { display: flex; gap: 4px; }
+
+/* Status badge */
+.ov-status-badge {
+  display: inline-flex; align-items: center; padding: 2px 8px;
+  font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);
+  border-radius: var(--border-radius-full);
+  background: color-mix(in srgb, var(--badge-color) 12%, transparent);
+  color: var(--badge-color);
+  white-space: nowrap;
+}
+
+/* Page states */
+.page-loading { display: flex; align-items: center; justify-content: center; height: 300px; }
+.page-spinner {
+  width: 36px; height: 36px; border: 3px solid var(--border-color);
+  border-top-color: var(--color-primary-500); border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.page-error {
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--space-4); padding: var(--space-10);
+  color: var(--color-danger-600); font-size: var(--font-size-sm);
+}

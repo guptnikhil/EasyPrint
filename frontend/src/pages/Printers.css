@@ -1,0 +1,50 @@
+.printers-page { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.prt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.prt-card { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.prt-card-header { display: flex; align-items: center; justify-content: space-between; }
+
+.prt-icon-wrap {
+  width: 40px; height: 40px; border-radius: var(--border-radius);
+  background: var(--color-primary-50); display: flex; align-items: center; justify-content: center;
+}
+
+.prt-status-row { display: flex; align-items: center; gap: 4px; }
+
+.prt-online, .prt-offline, .prt-busy {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold);
+  padding: 3px 8px; border-radius: var(--border-radius-full);
+}
+.prt-online  { background: var(--color-success-100); color: var(--color-success-700); }
+.prt-offline { background: var(--color-gray-100);    color: var(--color-gray-600); }
+.prt-busy    { background: var(--color-warning-100); color: var(--color-warning-700); }
+
+.prt-name { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+.prt-key  { font-size: var(--font-size-xs); color: var(--text-muted); }
+.prt-key code { background: var(--bg-muted); padding: 1px 5px; border-radius: 4px; }
+
+.prt-meta { display: flex; flex-direction: column; gap: 4px; padding: var(--space-2) 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+.prt-meta-row { display: flex; justify-content: space-between; font-size: var(--font-size-xs); color: var(--text-muted); }
+.prt-meta-row span:last-child { font-weight: var(--font-weight-medium); color: var(--text-secondary); }
+
+.prt-actions { display: flex; gap: var(--space-2); align-items: center; }
+
+.prt-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-4); padding: var(--space-12); text-align: center;
+}
+
+.prt-notice {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: 8px 12px; background: var(--color-warning-50);
+  border: 1px solid var(--color-warning-200); border-radius: var(--border-radius);
+  font-size: var(--font-size-xs); color: var(--color-warning-700);
+  margin-bottom: var(--space-2);
+}

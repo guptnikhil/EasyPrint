@@ -1,0 +1,49 @@
+.settings-page { display: flex; flex-direction: column; gap: var(--space-5); max-width: 760px; }
+
+.settings-section {}
+.settings-section-header {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  margin-bottom: var(--space-5); padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+}
+.settings-section-header > svg { margin-top: 2px; flex-shrink: 0; }
+
+.settings-form-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--space-4); margin-bottom: var(--space-4);
+}
+@media (max-width: 600px) { .settings-form-grid { grid-template-columns: 1fr; } }
+
+.settings-integration-grid { display: flex; flex-direction: column; gap: 0; }
+.settings-int-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--border-color);
+  font-size: var(--font-size-sm);
+}
+.settings-int-row:last-child { border-bottom: none; }
+.settings-int-label { color: var(--text-secondary); font-weight: var(--font-weight-medium); }
+.settings-int-val   { display: flex; align-items: center; color: var(--text-primary); font-size: var(--font-size-sm); }
+
+.settings-note {
+  margin-top: var(--space-4); padding: var(--space-3) var(--space-4);
+  background: var(--bg-muted); border-radius: var(--border-radius);
+  font-size: var(--font-size-xs); color: var(--text-muted); line-height: 1.6;
+}
+.settings-note code {
+  background: var(--border-color); padding: 1px 5px;
+  border-radius: 4px; font-family: 'Courier New', monospace;
+}
+
+.settings-toggle-list { display: flex; flex-direction: column; gap: 2px; }
+.settings-toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid var(--border-color);
+  font-size: var(--font-size-sm); color: var(--text-secondary); cursor: pointer;
+}
+.settings-toggle-row:last-child { border-bottom: none; }
+.settings-checkbox {
+  width: 16px; height: 16px; cursor: pointer;
+  accent-color: var(--color-primary-600);
+}
+
+.settings-account-info { display: flex; flex-direction: column; }
