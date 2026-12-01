@@ -1,0 +1,242 @@
+{
+  "version": "7.3",
+  "data_api_version": "3.0",
+  "routing_model": {
+    "DOCUMENT_DETAILS": ["PRINTING_SETTINGS"],
+    "PRINTING_SETTINGS": ["DOCUMENT_DETAILS", "REVIEW_AND_SUBMIT"],
+    "REVIEW_AND_SUBMIT": ["PRINTING_SETTINGS"]
+  },
+  "screens": [
+    {
+      "id": "DOCUMENT_DETAILS",
+      "title": "Document Details",
+      "data": {
+        "document_picker": { "type": "string", "__example__": "media-id" },
+        "copies": { "type": "string", "__example__": "1" },
+        "page_selection": { "type": "string", "__example__": "all" },
+        "page_range": { "type": "string", "__example__": "1-5" }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          { "type": "TextHeading", "text": "Document Details" },
+          {
+            "type": "TextBody",
+            "text": "Upload your PDF and choose how many copies you need."
+          },
+          {
+            "type": "DocumentPicker",
+            "name": "document_picker",
+            "label": "Upload PDF document",
+            "description": "Optional right now. You can also send the PDF in chat after submitting.",
+            "allowed-mime-types": ["application/pdf"],
+            "max-file-size-kb": 25600,
+            "min-uploaded-documents": 0,
+            "max-uploaded-documents": 1
+          },
+          {
+            "type": "TextInput",
+            "name": "copies",
+            "label": "Number of copies",
+            "input_type": "NUMBER",
+            "required": true,
+            "init_value": "1"
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "page_selection",
+            "label": "Page selection",
+            "required": true,
+            "init_value": "all",
+            "data_source": [
+              { "id": "all", "title": "All pages" },
+              { "id": "custom", "title": "Custom pages" }
+            ]
+          },
+          {
+            "type": "TextInput",
+            "name": "page_range",
+            "label": "Custom page range (e.g. 1-5)",
+            "required": false,
+            "init_value": "",
+            "visible": "${form.page_selection == 'custom'}"
+          },
+          {
+            "type": "Footer",
+            "label": "Next",
+            "on-click-action": {
+              "name": "navigate",
+              "next": { "type": "screen", "name": "PRINTING_SETTINGS" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "PRINTING_SETTINGS",
+      "title": "Printing Settings",
+      "data": {
+        "color": { "type": "string", "__example__": "bw" },
+        "sides": { "type": "string", "__example__": "single" },
+        "paper_size": { "type": "string", "__example__": "A4" },
+        "orientation": { "type": "string", "__example__": "portrait" },
+        "binding": { "type": "string", "__example__": "none" },
+        "finishing": { "type": "string", "__example__": "none" },
+        "urgency": { "type": "string", "__example__": "normal" }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          { "type": "TextHeading", "text": "Printing Settings" },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "color",
+            "label": "Print colour",
+            "required": true,
+            "init_value": "bw",
+            "data_source": [
+              { "id": "bw", "title": "Black & White" },
+              { "id": "color", "title": "Colour" }
+            ]
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "sides",
+            "label": "Printing sides",
+            "required": true,
+            "init_value": "single",
+            "data_source": [
+              { "id": "single", "title": "Single-sided" },
+              { "id": "double", "title": "Double-sided" }
+            ]
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "paper_size",
+            "label": "Paper size",
+            "required": true,
+            "init_value": "A4",
+            "data_source": [
+              { "id": "A4", "title": "A4" },
+              { "id": "A3", "title": "A3" },
+              { "id": "A5", "title": "A5" }
+            ]
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "orientation",
+            "label": "Orientation",
+            "required": true,
+            "init_value": "portrait",
+            "data_source": [
+              { "id": "portrait", "title": "Portrait" },
+              { "id": "landscape", "title": "Landscape" }
+            ]
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "binding",
+            "label": "Binding",
+            "required": true,
+            "init_value": "none",
+            "data_source": [
+              { "id": "none", "title": "None" },
+              { "id": "spiral", "title": "Spiral" },
+              { "id": "soft", "title": "Soft binding" }
+            ]
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "finishing",
+            "label": "Finishing",
+            "required": true,
+            "init_value": "none",
+            "data_source": [
+              { "id": "none", "title": "None" },
+              { "id": "stapling", "title": "Stapling" },
+              { "id": "lamination", "title": "Lamination" }
+            ]
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "urgency",
+            "label": "Urgency",
+            "required": true,
+            "init_value": "normal",
+            "data_source": [
+              { "id": "normal", "title": "Normal" },
+              { "id": "urgent", "title": "Urgent" }
+            ]
+          },
+          {
+            "type": "Footer",
+            "label": "Review",
+            "on-click-action": {
+              "name": "navigate",
+              "next": { "type": "screen", "name": "REVIEW_AND_SUBMIT" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "REVIEW_AND_SUBMIT",
+      "title": "Review Order",
+      "data": {
+        "document_picker": { "type": "string", "__example__": "media-id" },
+        "copies": { "type": "string", "__example__": "1" },
+        "page_selection": { "type": "string", "__example__": "all" },
+        "page_range": { "type": "string", "__example__": "" },
+        "color": { "type": "string", "__example__": "bw" },
+        "sides": { "type": "string", "__example__": "single" },
+        "paper_size": { "type": "string", "__example__": "A4" },
+        "orientation": { "type": "string", "__example__": "portrait" },
+        "binding": { "type": "string", "__example__": "none" },
+        "finishing": { "type": "string", "__example__": "none" },
+        "urgency": { "type": "string", "__example__": "normal" }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          { "type": "TextHeading", "text": "Review Your Order" },
+          {
+            "type": "TextBody",
+            "text": "Document: ${data.document_picker}"
+          },
+          { "type": "TextBody", "text": "Copies: ${data.copies}" },
+          {
+            "type": "TextBody",
+            "text": "Pages: ${data.page_selection} ${data.page_range}"
+          },
+          { "type": "TextBody", "text": "Colour: ${data.color}" },
+          { "type": "TextBody", "text": "Sides: ${data.sides}" },
+          { "type": "TextBody", "text": "Paper size: ${data.paper_size}" },
+          { "type": "TextBody", "text": "Orientation: ${data.orientation}" },
+          { "type": "TextBody", "text": "Binding: ${data.binding}" },
+          { "type": "TextBody", "text": "Finishing: ${data.finishing}" },
+          { "type": "TextBody", "text": "Urgency: ${data.urgency}" },
+          {
+            "type": "Footer",
+            "label": "Submit Order",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "document_picker": "${data.document_picker}",
+                "copies": "${data.copies}",
+                "page_selection": "${data.page_selection}",
+                "page_range": "${data.page_range}",
+                "color": "${data.color}",
+                "sides": "${data.sides}",
+                "paper_size": "${data.paper_size}",
+                "orientation": "${data.orientation}",
+                "binding": "${data.binding}",
+                "finishing": "${data.finishing}",
+                "urgency": "${data.urgency}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
