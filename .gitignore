@@ -23,6 +23,11 @@ coverage.xml
 *.env
 !.env.example
 
+# ── Local SQLite databases (dev/demo only) ────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
 # ── Node / Frontend ──────────────────────────────────────────────
 node_modules/
 dist/
